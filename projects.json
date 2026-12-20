@@ -1,11 +1,12 @@
      [ 
         {
             "slug": "portfolio-chat-Widget",
+            "url": "https://benediktmartini.de/projects/portfolio-chat-Widget",
             "name": "Chat Widget: LLM gestützter Chat",  
             "previewImage": "/images/projects-preview/prev_portfolio.webp",
             "article": {
                 "title": "Chat Widget: LLM gestützter Chat",
-                "content": "<p>KI gestütztes Chat-Widget zur Unterstützung bei der Entdeckung der Projekte auf dieser Seite</p><p>Über ein Fast API Backend wird die userseitige Anfrage an einen Hugging Face Interference Endpunkt geschickt.</p><p> Das Modell ist in einer json Struktur die das Portfolio beschreibt gegroundet.</p>"
+                "content": "<p>KI gestütztes Chat-Widget zur Unterstützung bei der Entdeckung der Projekte auf dieser Seite</p><p>Über ein Fast API Backend wird die userseitige Anfrage an die Mistral API geschickt.</p><p> Das Modell ist in einer json Struktur die das Portfolio beschreibt gegroundet.</p>"
             },
             "components": ["article", "projectUrls", "techStack"],
             "data": {
@@ -14,13 +15,14 @@
                 ],
                 "github": false,
                 
-                "stack": ["Svelte", "Python", "FastAPI", "Hugging Face"],
-                "artificialIntelligenceUsed": "Yes. It uses the Hugging Face Interference API to process user questions."
+                "stack": ["Svelte", "Python", "FastAPI", "Mistral API"],
+                "artificialIntelligenceUsed": "Yes. It uses the Mistral API to process user questions."
             }
         },
         
         {
             "slug": "sentiment-analysis",
+            "url": "https://benediktmartini.de/projects/sentiment-analysis",
             "name": "Web App: Medien -/Sentimentanalyse",  
             "previewImage": "/images/projects-preview/prev_themenradar.webp",
             "article": {
@@ -40,6 +42,7 @@
         },
         {
             "slug": "costs-of-consumption",
+            "url": "https://benediktmartini.de/projects/costs-of-consumption",
             "name": "Interactive Information App - 1kg: Costs of Consumption",  
             "previewImage": "/images/projects-preview/prev_costsconsumption.webp",
             "article": {
@@ -65,6 +68,7 @@
         },
         {
             "slug": "interactive-maps",
+            "url": "https://benediktmartini.de/projects/interactive-maps",
             "name": "Interaktive Karten",  
             "previewImage": "/images/projects-preview/prev_karten.webp",
             "article": {
@@ -86,6 +90,7 @@
 
         {
             "slug": "portfolio-page",
+            "url": "https://benediktmartini.de/projects/portfolio-page",
             "name": "Website: Portfolio Page",  
             "previewImage": "/images/projects-preview/prev_portfolio.webp",
             "article": {
@@ -105,6 +110,7 @@
 
         {
             "slug": "data-analysis-python",
+            "url": "https://benediktmartini.de/projects/data-analysis-python",
             "name": "Datenanalysen mit Python",  
             "previewImage": "/images/projects-preview/prev_insurance.webp",
             "article": {
@@ -126,6 +132,7 @@
         },
         {
             "slug": "kitchen-helper",
+            "url": "https://benediktmartini.de/projects/kitchen-helper",
             "name": "Web App: Kitchen Helper",  
             "previewImage": "/images/projects-preview/prev_rezeptfinder.webp",
             "article": {
@@ -144,6 +151,7 @@
         },
         {
             "slug": "infographic-arms-trade",
+            "url": "https://benediktmartini.de/projects/infographic-arms-trade",
             "name": "Infografik: Globaler Waffenhandel",  
             "previewImage": "/images/projects-preview/prev_armstrade.jpg",
             "article": {
@@ -163,6 +171,7 @@
 
         {
             "slug": "tableau-visualizations",
+            "url": "https://benediktmartini.de/projects/tableau-visualizations",
             "name": "Datenvisualisierungen mit Tableau",  
             "previewImage": "/images/projects-preview/prev_tableau.webp",
             "article": {
@@ -183,6 +192,7 @@
         
         {
             "slug": "inforaphic-youth-in-Frankfurt",
+            "url": "https://benediktmartini.de/projects/inforaphic-youth-in-Frankfurt",
             "name": "Infografik: Jugendliche in Frankfurt (MoSyD)",  
             "previewImage": "/images/projects-preview/prev_mosyd.webp",
             "article": {
@@ -198,6 +208,7 @@
 
         {
             "slug": "terre-des-femmes",
+            "url": "https://benediktmartini.de/projects/terre-des-femmes",
             "name": "Plakat: Terre Des Femmes",
             "previewImage": "/images/projects-preview/prev_terredesfemmes.webp",
             "components": ["posterGallery", "techStack"],
