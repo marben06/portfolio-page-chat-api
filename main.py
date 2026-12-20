@@ -22,15 +22,15 @@ logger = logging.getLogger(__name__)
 # Env / startup validation
 load_dotenv()
 
-_REQUIRED = ["API_KEY", "HF_API_TOKEN", "PROD_ORIGIN"]
+_REQUIRED = ["API_KEY", "MISTRAL_API_KEY", "PROD_ORIGIN"]
 _missing = [k for k in _REQUIRED if not os.getenv(k)]
 if _missing:
     raise RuntimeError(f"Missing required env vars: {', '.join(_missing)}")
 
-API_KEY  = os.getenv("API_KEY")
-HF_TOKEN = os.getenv("HF_API_TOKEN")
-HF_MODEL = "openai/gpt-oss-120b"
-HF_URL   = "https://router.huggingface.co/v1/chat/completions"
+API_KEY         = os.getenv("API_KEY")
+MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
+MISTRAL_MODEL   = "mistral-small-latest"
+MISTRAL_URL     = "https://api.mistral.ai/v1/chat/completions"
 
 # CORS
 environment = os.getenv("ENVIRONMENT", "production")
@@ -135,7 +135,7 @@ def check_daily_limit():
 # Output sanitizing
 ALLOWED_TAGS = ["a", "p", "strong", "em", "ul", "ol", "li", "br"]
 ALLOWED_ATTRS = {"a": ["href", "target"]}
-ALLOWED_PROTOCOLS = ["http", "https"]
+ALLOWED_PROTOCOLS = ["https"]
 
 def sanitize_reply(html: str) -> str:
     cleaned = bleach.clean(
@@ -171,10 +171,10 @@ async def chat(request: Request, req: ChatRequest, _: str = Depends(verify_api_k
     async with httpx.AsyncClient(timeout=30) as client:
         try:
             response = await client.post(
-                HF_URL,
-                headers={"Authorization": f"Bearer {HF_TOKEN}"},
+                MISTRAL_URL,
+                headers={"Authorization": f"Bearer {MISTRAL_API_KEY}"},
                 json={
-                    "model": f"{HF_MODEL}:cerebras",
+                    "model": MISTRAL_MODEL,
                     "messages": [
                         {"role": "system", "content": SYSTEM_PROMPT},
                         {"role": "user",   "content": req.message}
@@ -184,10 +184,10 @@ async def chat(request: Request, req: ChatRequest, _: str = Depends(verify_api_k
             )
             response.raise_for_status()
         except httpx.HTTPStatusError as e:
-            logger.error("HF API error: %s", e.response.status_code)
+            logger.error("Mistral API error: %s", e.response.status_code)
             raise HTTPException(status_code=502, detail="Upstream API error")
         except httpx.RequestError as e:
-            logger.error("HF request failed: %s", e)
+            logger.error("Mistral request failed: %s", e)
             raise HTTPException(status_code=502, detail="Upstream request failed")
 
     try:
@@ -201,7 +201,7 @@ async def chat(request: Request, req: ChatRequest, _: str = Depends(verify_api_k
         reply = sanitize_reply(reply)
         reply = inject_link_style(reply, "color:#252526;")
     except (KeyError, IndexError, ValueError, AttributeError) as e:
-        logger.error("Unexpected HF response shape: %s | raw=%s", e, response.text)
+        logger.error("Unexpected Mistral response shape: %s | raw=%s", e, response.text)
         raise HTTPException(status_code=502, detail="Unexpected upstream response")
 
     return {"reply": reply}
